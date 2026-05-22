@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ScholarTrackIS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f274adf644031793498d20ea29c516115510ad0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d12ddd9f8374e28bf6c337af98fcf1a99fb642fa")]
 [assembly: System.Reflection.AssemblyProductAttribute("ScholarTrackIS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ScholarTrackIS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
