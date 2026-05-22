@@ -1,7 +1,8 @@
 using ScholarTrackIS.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-
+// Add services to the container.
+// this is a sample edit for edp activity 7
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<DataService>(); // Register DataService as a singleton
