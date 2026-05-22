@@ -1,0 +1,176 @@
+{
+  "users": [
+    {
+      "email": "maria.santos@school.edu.ph",
+      "password": "password",
+      "greeting": "Good morning, Maria 👋",
+      "initials": "MS"
+    },
+    {
+      "email": "admin@school.edu.ph",
+      "password": "admin123",
+      "greeting": "Good morning, Admin 👋",
+      "initials": "AD"
+    }
+  ],
+  "recoveryCodes": {},
+  "dashboard": {
+    "kpis": {
+      "students": 248,
+      "subjects": 12,
+      "passRatePercent": 87,
+      "attendancePercent": 94
+    },
+    "enrollment": [
+      { "displayName": "Grade 7", "studentCount": 42 },
+      { "displayName": "Grade 8", "studentCount": 45 },
+      { "displayName": "Grade 9", "studentCount": 51 },
+      { "displayName": "Grade 10", "studentCount": 55 },
+      { "displayName": "Grade 11", "studentCount": 28 },
+      { "displayName": "Grade 12", "studentCount": 27 }
+    ],
+    "gradeDistribution": [
+      { "bucketLabel": "90–100 (Outstanding)", "studentCount": 38 },
+      { "bucketLabel": "85–89 (Very Satisfactory)", "studentCount": 72 },
+      { "bucketLabel": "80–84 (Satisfactory)", "studentCount": 86 },
+      { "bucketLabel": "75–79 (Fairly Satisfactory)", "studentCount": 34 },
+      { "bucketLabel": "Below 75", "studentCount": 18 }
+    ],
+    "activity": [
+      { "label": "Grade sheet submitted — Grade 10-A", "relativeTime": "2 min ago" },
+      { "label": "Attendance updated — Grade 9-B", "relativeTime": "18 min ago" },
+      { "label": "New student enrolled — Juan Dela Cruz", "relativeTime": "1 hr ago" },
+      { "label": "Report exported — Q2 Summary", "relativeTime": "3 hrs ago" },
+      { "label": "Password reset — maria.santos@school.edu.ph", "relativeTime": "Yesterday" }
+    ]
+  },
+  "reports": {
+    "summary": {
+      "totalStudents": 248,
+      "passRatePercent": 87,
+      "avgGrade": 84.2
+    },
+    "students": [
+      {
+        "rowNum": 1,
+        "fullName": "Ana Patricia Reyes",
+        "section": "10-A",
+        "average": 91.5,
+        "attendancePercent": 98,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 2,
+        "fullName": "Miguel Angelo Torres",
+        "section": "10-A",
+        "average": 88.0,
+        "attendancePercent": 95,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 3,
+        "fullName": "Sofia Isabel Mendoza",
+        "section": "10-B",
+        "average": 76.5,
+        "attendancePercent": 88,
+        "remarks": "Conditional"
+      },
+      {
+        "rowNum": 4,
+        "fullName": "Gabriel Luis Fernandez",
+        "section": "9-A",
+        "average": 72.0,
+        "attendancePercent": 82,
+        "remarks": "Failed"
+      },
+      {
+        "rowNum": 5,
+        "fullName": "Isabella Rose Cruz",
+        "section": "11-A",
+        "average": 93.2,
+        "attendancePercent": 99,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 6,
+        "fullName": "Ethan James Villanueva",
+        "section": "8-B",
+        "average": 85.8,
+        "attendancePercent": 96,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 7,
+        "fullName": "Olivia Mae Ramos",
+        "section": "7-A",
+        "average": 89.0,
+        "attendancePercent": 97,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 8,
+        "fullName": "Lucas Andre Bautista",
+        "section": "12-A",
+        "average": 81.3,
+        "attendancePercent": 91,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 9,
+        "fullName": "Emma Louise Garcia",
+        "section": "10-B",
+        "average": 74.5,
+        "attendancePercent": 90,
+        "remarks": "Conditional"
+      },
+      {
+        "rowNum": 10,
+        "fullName": "Noah Benjamin Aquino",
+        "section": "9-B",
+        "average": 86.7,
+        "attendancePercent": 94,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 11,
+        "fullName": "Chloe Anne Navarro",
+        "section": "8-A",
+        "average": 92.1,
+        "attendancePercent": 98,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 12,
+        "fullName": "Daniel Marco Castillo",
+        "section": "11-B",
+        "average": 68.0,
+        "attendancePercent": 79,
+        "remarks": "Failed"
+      },
+      {
+        "rowNum": 13,
+        "fullName": "Hannah Grace Lim",
+        "section": "7-B",
+        "average": 90.4,
+        "attendancePercent": 96,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 14,
+        "fullName": "Jacob Ryan Santos",
+        "section": "12-B",
+        "average": 83.6,
+        "attendancePercent": 93,
+        "remarks": "Passed"
+      },
+      {
+        "rowNum": 15,
+        "fullName": "Zoe Marie Flores",
+        "section": "10-A",
+        "average": 87.9,
+        "attendancePercent": 95,
+        "remarks": "Passed"
+      }
+    ]
+  }
+}

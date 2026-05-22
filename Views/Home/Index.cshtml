@@ -1,0 +1,1250 @@
+﻿@{
+    ViewData["Title"] = "ScholarTrack IS";
+}
+
+    <nav
+      id="main-nav"
+      class="hidden fixed top-0 left-0 w-full bg-white border-b border-black/10 flex justify-center gap-6 text-sm z-50"
+    >
+      <button class="tab tab-auth py-3 px-2" data-tab="login" type="button">
+        Login
+      </button>
+      <button class="tab tab-auth py-3 px-2" data-tab="register" type="button">
+        Register
+      </button>
+      <button class="tab py-3 px-2" data-tab="recovery" type="button">
+        Password Recovery
+      </button>
+      <button class="tab py-3 px-2" data-tab="dashboard" type="button">
+        Dashboard
+      </button>
+      <button class="tab py-3 px-2" data-tab="reports" type="button">
+        Report Generator
+      </button>
+      <button class="tab py-3 px-2" data-tab="about" type="button">About</button>
+    </nav>
+
+    <div id="main-content" class="min-h-screen px-4 pb-10 pt-8">
+      <!-- LOGIN -->
+      <div id="login" class="screen flex justify-center">
+        <div
+          class="bg-white border border-black/10 rounded-xl p-5 w-full max-w-md text-center space-y-4"
+        >
+          <div
+            class="w-12 h-12 bg-[#2c5f8a] text-white flex items-center justify-center rounded-lg mx-auto text-xl"
+          >
+            SIS
+          </div>
+          <h1 class="text-lg font-semibold">Student Information System</h1>
+          <p class="text-xs text-[#6b6b65]">
+            Demo: <code class="bg-stone-100 px-1 rounded">maria.santos@school.edu.ph</code> /
+            <code class="bg-stone-100 px-1 rounded">password</code>
+          </p>
+
+          <p id="login-error" class="text-xs text-red-600 hidden"></p>
+
+          <input
+            id="login-email"
+            type="email"
+            placeholder="Email"
+            autocomplete="username"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+
+          <div class="flex justify-between text-xs">
+            <label
+              ><input id="login-remember" type="checkbox" /> Remember me</label
+            >
+            <a href="#" class="text-[#2c5f8a]" data-tab="recovery">Forgot password?</a>
+          </div>
+
+          <button
+            id="btn-login"
+            type="button"
+            class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg"
+          >
+            Sign In
+          </button>
+
+          <p class="text-xs text-[#6b6b65]">
+            Don't have an account?
+            <a href="#" class="text-[#2c5f8a]" data-tab="register">Create one</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="register" class="screen hidden flex justify-center">
+        <div
+          class="bg-white border border-black/10 rounded-xl p-5 w-full max-w-md text-center space-y-4"
+        >
+          <div
+            class="w-12 h-12 bg-[#1e7a5e] text-white flex items-center justify-center rounded-lg mx-auto text-xl"
+          >
+            +
+          </div>
+          <h1 class="text-lg font-semibold">Create Account</h1>
+          <p class="text-xs text-[#6b6b65]">Register to access ScholarTrack</p>
+
+          <p id="register-error" class="text-xs text-red-600 hidden"></p>
+          <p id="register-success" class="text-xs text-[#1e7a5e] hidden"></p>
+
+          <input
+            id="register-name"
+            type="text"
+            placeholder="Full name"
+            autocomplete="name"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="register-email"
+            type="email"
+            placeholder="Email"
+            autocomplete="email"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="register-password"
+            type="password"
+            placeholder="Password (min. 6 characters)"
+            autocomplete="new-password"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="register-confirm"
+            type="password"
+            placeholder="Confirm password"
+            autocomplete="new-password"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+
+          <button
+            id="btn-register"
+            type="button"
+            class="w-full bg-[#1e7a5e] text-white py-2.5 rounded-lg"
+          >
+            Create Account
+          </button>
+
+          <p class="text-xs text-[#6b6b65]">
+            Already have an account?
+            <a href="#" class="text-[#2c5f8a]" data-tab="login">Sign in</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- RECOVERY -->
+      <div id="recovery" class="screen hidden flex justify-center">
+        <div
+          class="bg-white border border-black/10 rounded-xl p-5 w-full max-w-md space-y-4"
+        >
+          <div class="flex gap-1">
+            <div class="h-1 flex-1 bg-[#2c5f8a]" id="p1"></div>
+            <div class="h-1 flex-1 bg-gray-200" id="p2"></div>
+            <div class="h-1 flex-1 bg-gray-200" id="p3"></div>
+          </div>
+
+          <p id="recovery-error" class="text-xs text-red-600 hidden"></p>
+
+          <div id="step1">
+            <p class="text-sm">Enter your email to receive a code.</p>
+            <input
+              id="recovery-email"
+              type="email"
+              class="w-full p-2.5 bg-stone-100 rounded-lg border"
+            />
+            <button
+              type="button"
+              class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg mt-2"
+              id="btn-send-code"
+            >
+              Send Verification Code
+            </button>
+          </div>
+
+          <div id="step2" class="hidden">
+            <p id="recovery-masked" class="text-xs bg-stone-100 p-2 rounded">
+              Code sent to your email.
+            </p>
+            <div class="flex gap-2 justify-center" id="otp-row">
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+            </div>
+            <button
+              type="button"
+              class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg mt-2"
+              id="btn-verify-code"
+            >
+              Verify Code
+            </button>
+            <button type="button" class="w-full py-2.5" id="btn-back-1">
+              Back
+            </button>
+          </div>
+
+          <div id="step3" class="hidden space-y-2">
+            <input
+              type="password"
+              id="newpass"
+              placeholder="New Password"
+              autocomplete="new-password"
+              class="w-full p-2.5 bg-stone-100 rounded-lg border"
+            />
+            <div class="h-2 bg-gray-200 rounded">
+              <div id="strength" class="h-2 rounded" style="width: 0%"></div>
+            </div>
+            <p id="strengthText" class="text-xs"></p>
+
+            <input
+              type="password"
+              id="confirm-pass"
+              placeholder="Confirm Password"
+              autocomplete="new-password"
+              class="w-full p-2.5 bg-stone-100 rounded-lg border"
+            />
+
+            <button
+              type="button"
+              class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg"
+              id="btn-reset-password"
+            >
+              Reset Password
+            </button>
+            <button type="button" class="w-full py-2.5" id="btn-back-2">
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="screen hidden space-y-4 max-w-5xl mx-auto">
+        <div class="flex justify-between items-center gap-2 flex-wrap">
+          <div>
+            <h2 id="dashboard-greeting" class="font-semibold">Good morning 👋</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="font-mono text-sm" id="clock"></div>
+            <button
+              type="button"
+              id="btn-logout"
+              class="text-xs border border-black/15 rounded-lg px-2 py-1 hover:bg-stone-50"
+            >
+              Sign out
+            </button>
+            <div
+              id="dashboard-initials"
+              class="w-10 h-10 bg-[#2c5f8a] text-white flex items-center justify-center rounded-full text-sm font-medium"
+            >
+              —
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="grid gap-4"
+          style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr))"
+        >
+          <div class="bg-white p-4 rounded-xl border">
+            Students<br /><b id="kpi-students">—</b>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            Subjects<br /><b id="kpi-subjects">—</b>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            Pass Rate<br /><b id="kpi-pass">—</b>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            Attendance<br /><b id="kpi-attendance">—</b>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-xl border">
+            <p class="text-xs uppercase text-gray-400">Enrollment by Grade</p>
+            <div id="enrollment" class="mt-2"></div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            <p class="text-xs uppercase text-gray-400">Grade Distribution</p>
+            <div id="grades" class="mt-2"></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border">
+          <p class="text-sm mb-2">Recent Activity</p>
+          <div id="activity-list"></div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div id="reports" class="screen hidden space-y-4 max-w-5xl mx-auto">
+        <div class="flex justify-between items-center gap-2 flex-wrap">
+          <h2 class="font-semibold">Report Generator</h2>
+          <button
+            type="button"
+            id="btn-export"
+            class="bg-[#1e7a5e] text-white px-3 py-2 rounded-lg"
+          >
+            ↓ Export to CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 text-center gap-4">
+          <div class="bg-white p-4 rounded-xl border">
+            <div id="rep-total" class="text-[#2c5f8a] text-xl font-bold">—</div>
+            Total Students
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            <div id="rep-pass" class="text-[#2c5f8a] text-xl font-bold">—</div>
+            Pass Rate
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            <div id="rep-avg" class="text-[#2c5f8a] text-xl font-bold">—</div>
+            Avg. Grade
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table
+            class="w-full bg-white rounded-xl border overflow-hidden text-sm min-w-[640px]"
+          >
+            <thead class="bg-stone-100 text-xs uppercase">
+              <tr>
+                <th class="py-2">#</th>
+                <th class="py-2">Name</th>
+                <th class="py-2">Section</th>
+                <th class="py-2">Average</th>
+                <th class="py-2">Attendance</th>
+                <th class="py-2">Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div id="about" class="screen hidden space-y-4 max-w-5xl mx-auto">
+        <div class="bg-[#2c5f8a] text-white p-6 rounded-xl relative">
+          <span class="bg-white/20 text-xs px-2 py-1 rounded">v1.0</span>
+          <h2 class="text-lg font-semibold mt-2">
+            ScholarTrack Information System
+          </h2>
+          <p class="text-sm">
+            A modern system for managing student data efficiently.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-xl border">Student Records</div>
+          <div class="bg-white p-4 rounded-xl border">Grade Management</div>
+          <div class="bg-white p-4 rounded-xl border">Attendance Tracking</div>
+          <div class="bg-white p-4 rounded-xl border">Report Generation</div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 flex items-center justify-center text-white"
+          >
+            JS
+          </div>
+          <div>
+            <b>Alejandro D. Beato</b>
+            <p class="text-xs text-gray-500">Developer</p>
+            <div class="flex gap-1 text-xs mt-1 flex-wrap">
+              <span class="bg-stone-100 px-2 rounded">HTML5</span>
+              <span class="bg-stone-100 px-2 rounded">Tailwind</span>
+              <span class="bg-stone-100 px-2 rounded">JS</span>
+              <span class="bg-stone-100 px-2 rounded">MySQL</span>
+              <span class="bg-stone-100 px-2 rounded">C#</span>
+              <span class="bg-stone-100 px-2 rounded">ASP.NET Core</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+@{
+    ViewData["Title"] = "ScholarTrack IS";
+}
+
+    <nav
+      id="main-nav"
+      class="hidden fixed top-0 left-0 w-full bg-white border-b border-black/10 flex justify-center gap-6 text-sm z-50"
+    >
+      <button class="tab tab-auth py-3 px-2" data-tab="login" type="button">
+        Login
+      </button>
+      <button class="tab tab-auth py-3 px-2" data-tab="register" type="button">
+        Register
+      </button>
+      <button class="tab py-3 px-2" data-tab="recovery" type="button">
+        Password Recovery
+      </button>
+      <button class="tab py-3 px-2" data-tab="dashboard" type="button">
+        Dashboard
+      </button>
+      <button class="tab py-3 px-2" data-tab="reports" type="button">
+        Report Generator
+      </button>
+      <button class="tab py-3 px-2" data-tab="about" type="button">About</button>
+    </nav>
+
+    <div id="main-content" class="min-h-screen px-4 pb-10 pt-8">
+      <!-- LOGIN -->
+      <div id="login" class="screen flex justify-center">
+        <div
+          class="bg-white border border-black/10 rounded-xl p-5 w-full max-w-md text-center space-y-4"
+        >
+          <div
+            class="w-12 h-12 bg-[#2c5f8a] text-white flex items-center justify-center rounded-lg mx-auto text-xl"
+          >
+            SIS
+          </div>
+          <h1 class="text-lg font-semibold">Student Information System</h1>
+          <p class="text-xs text-[#6b6b65]">
+            Demo: <code class="bg-stone-100 px-1 rounded">maria.santos@school.edu.ph</code> /
+            <code class="bg-stone-100 px-1 rounded">password</code>
+          </p>
+
+          <p id="login-error" class="text-xs text-red-600 hidden"></p>
+
+          <input
+            id="login-email"
+            type="email"
+            placeholder="Email"
+            autocomplete="username"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+
+          <div class="flex justify-between text-xs">
+            <label
+              ><input id="login-remember" type="checkbox" /> Remember me</label
+            >
+            <a href="#" class="text-[#2c5f8a]" data-tab="recovery">Forgot password?</a>
+          </div>
+
+          <button
+            id="btn-login"
+            type="button"
+            class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg"
+          >
+            Sign In
+          </button>
+
+          <p class="text-xs text-[#6b6b65]">
+            Don't have an account?
+            <a href="#" class="text-[#2c5f8a]" data-tab="register">Create one</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="register" class="screen hidden flex justify-center">
+        <div
+          class="bg-white border border-black/10 rounded-xl p-5 w-full max-w-md text-center space-y-4"
+        >
+          <div
+            class="w-12 h-12 bg-[#1e7a5e] text-white flex items-center justify-center rounded-lg mx-auto text-xl"
+          >
+            +
+          </div>
+          <h1 class="text-lg font-semibold">Create Account</h1>
+          <p class="text-xs text-[#6b6b65]">Register to access ScholarTrack</p>
+
+          <p id="register-error" class="text-xs text-red-600 hidden"></p>
+          <p id="register-success" class="text-xs text-[#1e7a5e] hidden"></p>
+
+          <input
+            id="register-name"
+            type="text"
+            placeholder="Full name"
+            autocomplete="name"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="register-email"
+            type="email"
+            placeholder="Email"
+            autocomplete="email"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="register-password"
+            type="password"
+            placeholder="Password (min. 6 characters)"
+            autocomplete="new-password"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+          <input
+            id="register-confirm"
+            type="password"
+            placeholder="Confirm password"
+            autocomplete="new-password"
+            class="w-full p-2.5 bg-stone-100 rounded-lg border"
+          />
+
+          <button
+            id="btn-register"
+            type="button"
+            class="w-full bg-[#1e7a5e] text-white py-2.5 rounded-lg"
+          >
+            Create Account
+          </button>
+
+          <p class="text-xs text-[#6b6b65]">
+            Already have an account?
+            <a href="#" class="text-[#2c5f8a]" data-tab="login">Sign in</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- RECOVERY -->
+      <div id="recovery" class="screen hidden flex justify-center">
+        <div
+          class="bg-white border border-black/10 rounded-xl p-5 w-full max-w-md space-y-4"
+        >
+          <div class="flex gap-1">
+            <div class="h-1 flex-1 bg-[#2c5f8a]" id="p1"></div>
+            <div class="h-1 flex-1 bg-gray-200" id="p2"></div>
+            <div class="h-1 flex-1 bg-gray-200" id="p3"></div>
+          </div>
+
+          <p id="recovery-error" class="text-xs text-red-600 hidden"></p>
+
+          <div id="step1">
+            <p class="text-sm">Enter your email to receive a code.</p>
+            <input
+              id="recovery-email"
+              type="email"
+              class="w-full p-2.5 bg-stone-100 rounded-lg border"
+            />
+            <button
+              type="button"
+              class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg mt-2"
+              id="btn-send-code"
+            >
+              Send Verification Code
+            </button>
+          </div>
+
+          <div id="step2" class="hidden">
+            <p id="recovery-masked" class="text-xs bg-stone-100 p-2 rounded">
+              Code sent to your email.
+            </p>
+            <div class="flex gap-2 justify-center" id="otp-row">
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+              <input
+                maxlength="1"
+                inputmode="numeric"
+                class="otp w-10 h-10 text-center border rounded"
+              />
+            </div>
+            <button
+              type="button"
+              class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg mt-2"
+              id="btn-verify-code"
+            >
+              Verify Code
+            </button>
+            <button type="button" class="w-full py-2.5" id="btn-back-1">
+              Back
+            </button>
+          </div>
+
+          <div id="step3" class="hidden space-y-2">
+            <input
+              type="password"
+              id="newpass"
+              placeholder="New Password"
+              autocomplete="new-password"
+              class="w-full p-2.5 bg-stone-100 rounded-lg border"
+            />
+            <div class="h-2 bg-gray-200 rounded">
+              <div id="strength" class="h-2 rounded" style="width: 0%"></div>
+            </div>
+            <p id="strengthText" class="text-xs"></p>
+
+            <input
+              type="password"
+              id="confirm-pass"
+              placeholder="Confirm Password"
+              autocomplete="new-password"
+              class="w-full p-2.5 bg-stone-100 rounded-lg border"
+            />
+
+            <button
+              type="button"
+              class="w-full bg-[#2c5f8a] text-white py-2.5 rounded-lg"
+              id="btn-reset-password"
+            >
+              Reset Password
+            </button>
+            <button type="button" class="w-full py-2.5" id="btn-back-2">
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="screen hidden space-y-4 max-w-5xl mx-auto">
+        <div class="flex justify-between items-center gap-2 flex-wrap">
+          <div>
+            <h2 id="dashboard-greeting" class="font-semibold">Good morning 👋</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="font-mono text-sm" id="clock"></div>
+            <button
+              type="button"
+              id="btn-logout"
+              class="text-xs border border-black/15 rounded-lg px-2 py-1 hover:bg-stone-50"
+            >
+              Sign out
+            </button>
+            <div
+              id="dashboard-initials"
+              class="w-10 h-10 bg-[#2c5f8a] text-white flex items-center justify-center rounded-full text-sm font-medium"
+            >
+              —
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="grid gap-4"
+          style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr))"
+        >
+          <div class="bg-white p-4 rounded-xl border">
+            Students<br /><b id="kpi-students">—</b>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            Subjects<br /><b id="kpi-subjects">—</b>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            Pass Rate<br /><b id="kpi-pass">—</b>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            Attendance<br /><b id="kpi-attendance">—</b>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-xl border">
+            <p class="text-xs uppercase text-gray-400">Enrollment by Grade</p>
+            <div id="enrollment" class="mt-2"></div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            <p class="text-xs uppercase text-gray-400">Grade Distribution</p>
+            <div id="grades" class="mt-2"></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border">
+          <p class="text-sm mb-2">Recent Activity</p>
+          <div id="activity-list"></div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div id="reports" class="screen hidden space-y-4 max-w-5xl mx-auto">
+        <div class="flex justify-between items-center gap-2 flex-wrap">
+          <h2 class="font-semibold">Report Generator</h2>
+          <button
+            type="button"
+            id="btn-export"
+            class="bg-[#1e7a5e] text-white px-3 py-2 rounded-lg"
+          >
+            ↓ Export to CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 text-center gap-4">
+          <div class="bg-white p-4 rounded-xl border">
+            <div id="rep-total" class="text-[#2c5f8a] text-xl font-bold">—</div>
+            Total Students
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            <div id="rep-pass" class="text-[#2c5f8a] text-xl font-bold">—</div>
+            Pass Rate
+          </div>
+          <div class="bg-white p-4 rounded-xl border">
+            <div id="rep-avg" class="text-[#2c5f8a] text-xl font-bold">—</div>
+            Avg. Grade
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table
+            class="w-full bg-white rounded-xl border overflow-hidden text-sm min-w-[640px]"
+          >
+            <thead class="bg-stone-100 text-xs uppercase">
+              <tr>
+                <th class="py-2">#</th>
+                <th class="py-2">Name</th>
+                <th class="py-2">Section</th>
+                <th class="py-2">Average</th>
+                <th class="py-2">Attendance</th>
+                <th class="py-2">Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div id="about" class="screen hidden space-y-4 max-w-5xl mx-auto">
+        <div class="bg-[#2c5f8a] text-white p-6 rounded-xl relative">
+          <span class="bg-white/20 text-xs px-2 py-1 rounded">v1.0</span>
+          <h2 class="text-lg font-semibold mt-2">
+            ScholarTrack Information System
+          </h2>
+          <p class="text-sm">
+            A modern system for managing student data efficiently.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-xl border">Student Records</div>
+          <div class="bg-white p-4 rounded-xl border">Grade Management</div>
+          <div class="bg-white p-4 rounded-xl border">Attendance Tracking</div>
+          <div class="bg-white p-4 rounded-xl border">Report Generation</div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 flex items-center justify-center text-white"
+          >
+            JS
+          </div>
+          <div>
+            <b>Alejandro D. Beato</b>
+            <p class="text-xs text-gray-500">Developer</p>
+            <div class="flex gap-1 text-xs mt-1 flex-wrap">
+              <span class="bg-stone-100 px-2 rounded">HTML5</span>
+              <span class="bg-stone-100 px-2 rounded">Tailwind</span>
+              <span class="bg-stone-100 px-2 rounded">JS</span>
+              <span class="bg-stone-100 px-2 rounded">MySQL</span>
+              <span class="bg-stone-100 px-2 rounded">C#</span>
+              <span class="bg-stone-100 px-2 rounded">ASP.NET Core</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const USER_KEY = "scholartrack_user";
+      let lastReportRows = [];
+      let lastReportSummary = null;
+
+      async function api(path, options = {}) {
+        const method = (options.method || "GET").toUpperCase();
+        const headers = {
+          "Content-Type": "application/json",
+          ...options.headers,
+        };
+        const body = options.body;
+
+        const response = await fetch(path, { method, headers, body });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || "API request failed.");
+        }
+
+        return response.json();
+      }
+
+      function csvEscape(value) {
+        const s = String(value ?? "");
+        if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+        return s;
+      }
+
+      function rowsToCsv(lines) {
+        return lines.map((row) => row.map(csvEscape).join(",")).join("\r\n");
+      }
+
+      function exportReportToCsv(summary, rows) {
+        const generated = new Date().toLocaleString("en-PH");
+        const lines = [
+          ["ScholarTrack Student Report"],
+          ["Generated", generated],
+          ["Total Students", summary.totalStudents],
+          ["Pass Rate", `${summary.passRatePercent}%`],
+          ["Average Grade", summary.avgGrade],
+          [],
+          ["#", "Name", "Section", "Average", "Attendance", "Remarks"],
+          ...rows.map((r) => [
+            r.rowNum,
+            r.fullName,
+            r.section,
+            r.average,
+            `${r.attendancePercent}%`,
+            r.remarks,
+          ]),
+        ];
+        const csv = rowsToCsv(lines);
+        const blob = new Blob(["\uFEFF" + csv], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `scholartrack-report-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      const AUTH_SCREENS = new Set(["login", "register"]);
+
+      function showTab(tabId) {
+        document.querySelectorAll(".screen").forEach((s) => s.classList.add("hidden"));
+        document.getElementById(tabId).classList.remove("hidden");
+
+        const isAuth = AUTH_SCREENS.has(tabId);
+        const nav = document.getElementById("main-nav");
+        const content = document.getElementById("main-content");
+        nav.classList.toggle("hidden", isAuth);
+        content.classList.toggle("pt-20", !isAuth);
+        content.classList.toggle("pt-8", isAuth);
+
+        document.querySelectorAll(".tab").forEach((t) => {
+          const isAuthTab = t.classList.contains("tab-auth");
+          t.classList.toggle("hidden", !isAuth && isAuthTab);
+          t.classList.remove("border-b-2", "border-[#2c5f8a]", "text-[#2c5f8a]");
+          if (!isAuth && t.dataset.tab === tabId && !t.classList.contains("hidden")) {
+            t.classList.add("border-b-2", "border-[#2c5f8a]", "text-[#2c5f8a]");
+          }
+        });
+      }
+
+      async function navigateTo(tabId) {
+        showTab(tabId);
+        if (tabId === "dashboard") {
+          await applyUserFromStorage();
+          await refreshDashboard();
+        }
+        if (tabId === "reports") await refreshReports();
+      }
+
+      function nextStep(n) {
+        ["step1", "step2", "step3"].forEach((s, i) => {
+          document.getElementById(s).classList.toggle("hidden", i !== n - 1);
+        });
+        ["p1", "p2", "p3"].forEach((p, i) => {
+          document.getElementById(p).style.background =
+            i < n ? "#2c5f8a" : "#e5e5e5";
+        });
+      }
+
+      function collectOtp() {
+        return Array.from(document.querySelectorAll(".otp"))
+          .map((i) => i.value)
+          .join("");
+      }
+
+      function remarksClass(r) {
+        if (r === "Failed") return "bg-red-100 text-red-900";
+        if (r === "Conditional") return "bg-yellow-100 text-yellow-900";
+        return "bg-green-100 text-green-900";
+      }
+
+      async function refreshDashboard() {
+        const kpis = await api("/api/dashboard/kpis");
+        document.getElementById("kpi-students").textContent = Number(
+          kpis.students,
+        ).toLocaleString();
+        document.getElementById("kpi-subjects").textContent = Number(
+          kpis.subjects,
+        ).toLocaleString();
+        document.getElementById("kpi-pass").textContent = `${kpis.passRatePercent}%`;
+        document.getElementById("kpi-attendance").textContent = `${kpis.attendancePercent}%`;
+
+        const enroll = await api("/api/dashboard/enrollment");
+        const enEl = document.getElementById("enrollment");
+        enEl.innerHTML = "";
+        const maxE = Math.max(1, ...enroll.map((r) => Number(r.studentCount)));
+        enroll.forEach((r) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center gap-2 text-xs text-gray-600";
+          const bar = document.createElement("div");
+          bar.className = "h-2 bg-blue-400 rounded shrink-0";
+          bar.style.width = `${(Number(r.studentCount) / maxE) * 220}px`;
+          const lab = document.createElement("span");
+          lab.className = "flex-1 truncate";
+          lab.textContent = `${r.displayName} (${r.studentCount})`;
+          row.appendChild(lab);
+          row.appendChild(bar);
+          enEl.appendChild(row);
+        });
+
+        const dist = await api("/api/dashboard/grade-distribution");
+        const gEl = document.getElementById("grades");
+        gEl.innerHTML = "";
+        const maxG = Math.max(1, ...dist.map((r) => Number(r.studentCount)));
+        dist.forEach((r) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center gap-2 text-xs text-gray-600";
+          const bar = document.createElement("div");
+          bar.className = "h-2 bg-green-400 rounded shrink-0";
+          bar.style.width = `${(Number(r.studentCount) / maxG) * 180}px`;
+          const lab = document.createElement("span");
+          lab.className = "flex-1 truncate";
+          lab.textContent = `${r.bucketLabel} (${r.studentCount})`;
+          row.appendChild(lab);
+          row.appendChild(bar);
+          gEl.appendChild(row);
+        });
+
+        const acts = await api("/api/dashboard/activity");
+        const list = document.getElementById("activity-list");
+        list.innerHTML = "";
+        acts.forEach((a, idx) => {
+          const div = document.createElement("div");
+          div.className =
+            idx === acts.length - 1 ? "py-2 text-sm" : "border-b py-2 text-sm";
+          div.innerHTML = `${a.label} <span class="float-right text-xs">${a.relativeTime}</span>`;
+          list.appendChild(div);
+        });
+      }
+
+      async function refreshReports() {
+        const s = await api("/api/reports/summary");
+        lastReportSummary = s;
+        document.getElementById("rep-total").textContent = Number(
+          s.totalStudents,
+        ).toLocaleString();
+        document.getElementById("rep-pass").textContent = `${s.passRatePercent}%`;
+        document.getElementById("rep-avg").textContent = String(s.avgGrade);
+
+        const rows = await api("/api/reports/students");
+        lastReportRows = rows;
+        const tb = document.getElementById("report-tbody");
+        tb.innerHTML = "";
+        rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="py-2 px-1">${r.rowNum}</td>
+            <td class="py-2 px-1">${r.fullName}</td>
+            <td class="py-2 px-1">${r.section}</td>
+            <td class="py-2 px-1">${r.average}</td>
+            <td class="py-2 px-1">${r.attendancePercent}%</td>
+            <td class="py-2 px-1"><span class="${remarksClass(r.remarks)} px-2 rounded-full text-xs">${r.remarks}</span></td>`;
+          tb.appendChild(tr);
+        });
+      }
+
+      async function applyUserToDashboard(profile) {
+        document.getElementById("dashboard-greeting").textContent = profile.greeting;
+        document.getElementById("dashboard-initials").textContent = profile.initials;
+      }
+
+      async function applyUserFromStorage() {
+        const raw = sessionStorage.getItem(USER_KEY);
+        if (!raw) {
+          document.getElementById("dashboard-greeting").textContent =
+            "ScholarTrack dashboard";
+          document.getElementById("dashboard-initials").textContent = "ST";
+          return;
+        }
+        try {
+          await applyUserToDashboard(JSON.parse(raw));
+        } catch {
+          sessionStorage.removeItem(USER_KEY);
+          document.getElementById("dashboard-greeting").textContent =
+            "ScholarTrack dashboard";
+          document.getElementById("dashboard-initials").textContent = "ST";
+        }
+      }
+
+      async function tryRestoreSession() {
+        const raw = sessionStorage.getItem(USER_KEY);
+        if (!raw) return false;
+        try {
+          await applyUserToDashboard(JSON.parse(raw));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      document.querySelectorAll(".tab").forEach((btn) => {
+        btn.onclick = () => navigateTo(btn.dataset.tab);
+      });
+
+      document.querySelectorAll("a[data-tab]").forEach((link) => {
+        link.onclick = (e) => {
+          e.preventDefault();
+          navigateTo(link.dataset.tab);
+        };
+      });
+
+      document.getElementById("btn-register").onclick = async () => {
+        const err = document.getElementById("register-error");
+        const ok = document.getElementById("register-success");
+        err.classList.add("hidden");
+        ok.classList.add("hidden");
+        const fullName = document.getElementById("register-name").value;
+        const email = document.getElementById("register-email").value.trim();
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("register-confirm").value;
+        try {
+          const data = await api("/api/auth/register", {
+            method: "POST",
+            body: JSON.stringify({ fullName, email, password, confirmPassword }),
+          });
+          sessionStorage.setItem(USER_KEY, JSON.stringify(data));
+          await applyUserToDashboard(data);
+          ok.textContent = "Account created! Redirecting to dashboard…";
+          ok.classList.remove("hidden");
+          document.getElementById("register-name").value = "";
+          document.getElementById("register-email").value = "";
+          document.getElementById("register-password").value = "";
+          document.getElementById("register-confirm").value = "";
+          setTimeout(() => navigateTo("dashboard"), 800);
+        } catch (ex) {
+          err.textContent = ex.message || "Registration failed.";
+          err.classList.remove("hidden");
+        }
+      };
+
+      document.getElementById("btn-login").onclick = async () => {
+        const err = document.getElementById("login-error");
+        err.classList.add("hidden");
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const rememberMe = document.getElementById("login-remember").checked;
+        try {
+          const data = await api("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email, password, rememberMe }),
+          });
+          sessionStorage.setItem(USER_KEY, JSON.stringify(data));
+          await applyUserToDashboard(data);
+          await navigateTo("dashboard");
+        } catch (ex) {
+          err.textContent = ex.message || "Login failed.";
+          err.classList.remove("hidden");
+        }
+      };
+
+      document.getElementById("btn-logout").onclick = async () => {
+        try {
+          await api("/api/auth/logout", { method: "POST", body: "{}" });
+        } catch {
+          /* ignore */
+        }
+        sessionStorage.removeItem(USER_KEY);
+        showTab("login");
+      };
+
+      document.getElementById("btn-send-code").onclick = async () => {
+        const err = document.getElementById("recovery-error");
+        err.classList.add("hidden");
+        const email = document.getElementById("recovery-email").value.trim();
+        try {
+          const res = await api("/api/auth/recovery/send", {
+            method: "POST",
+            body: JSON.stringify({ email }),
+          });
+          const line1 = res.maskedEmail
+            ? `Code for ${res.maskedEmail}`
+            : res.message;
+          const line2 = res.code
+            ? `Your verification code: ${res.code} (school demo — no email sent).`
+            : "";
+          document.getElementById("recovery-masked").textContent = [line1, line2]
+            .filter(Boolean)
+            .join(" ");
+          if (res.code && String(res.code).length === 6) {
+            const boxes = document.querySelectorAll(".otp");
+            String(res.code)
+              .split("")
+              .forEach((ch, i) => {
+                if (boxes[i]) boxes[i].value = ch;
+              });
+          }
+          nextStep(2);
+        } catch (ex) {
+          err.textContent = ex.message || "Could not send code.";
+          err.classList.remove("hidden");
+        }
+      };
+
+      document.getElementById("btn-verify-code").onclick = () => {
+        const err = document.getElementById("recovery-error");
+        err.classList.add("hidden");
+        const code = collectOtp();
+        if (code.length !== 6) {
+          err.textContent = "Enter the 6-digit code.";
+          err.classList.remove("hidden");
+          return;
+        }
+        nextStep(3);
+      };
+
+      document.getElementById("btn-reset-password").onclick = async () => {
+        const err = document.getElementById("recovery-error");
+        err.classList.add("hidden");
+        const email = document.getElementById("recovery-email").value.trim();
+        const code = collectOtp();
+        const np = document.getElementById("newpass").value;
+        const cp = document.getElementById("confirm-pass").value;
+        if (np !== cp) {
+          err.textContent = "Passwords do not match.";
+          err.classList.remove("hidden");
+          return;
+        }
+        try {
+          await api("/api/auth/recovery/reset", {
+            method: "POST",
+            body: JSON.stringify({ email, code, newPassword: np }),
+          });
+          alert("Password reset! You can sign in now.");
+          showTab("login");
+          nextStep(1);
+        } catch (ex) {
+          err.textContent = ex.message || "Reset failed.";
+          err.classList.remove("hidden");
+        }
+      };
+
+      document.getElementById("btn-back-1").onclick = () => nextStep(1);
+      document.getElementById("btn-back-2").onclick = () => nextStep(2);
+
+      document.querySelectorAll(".otp").forEach((input, i, arr) => {
+        input.addEventListener("input", () => {
+          input.value = input.value.replace(/\D/g, "").slice(0, 1);
+          if (input.value && arr[i + 1]) arr[i + 1].focus();
+        });
+      });
+
+      document.getElementById("newpass").addEventListener("input", (e) => {
+        const v = e.target.value;
+        const bar = document.getElementById("strength");
+        const txt = document.getElementById("strengthText");
+        if (v.length >= 12 && /[A-Z]/.test(v) && /\d/.test(v)) {
+          bar.style.width = "100%";
+          bar.style.background = "green";
+          txt.textContent = "Strong";
+        } else if (v.length >= 10) {
+          bar.style.width = "75%";
+          bar.style.background = "orange";
+          txt.textContent = "Good";
+        } else if (v.length >= 6) {
+          bar.style.width = "50%";
+          bar.style.background = "gold";
+          txt.textContent = "Fair";
+        } else {
+          bar.style.width = "25%";
+          bar.style.background = "red";
+          txt.textContent = "Weak";
+        }
+      });
+
+      setInterval(() => {
+        document.getElementById("clock").textContent =
+          new Date().toLocaleTimeString("en-PH");
+      }, 1000);
+
+      document.getElementById("btn-export").onclick = async () => {
+        try {
+          if (!lastReportSummary || !lastReportRows.length) {
+            await refreshReports();
+          }
+          if (!lastReportRows.length) {
+            alert("No student records to export.");
+            return;
+          }
+          exportReportToCsv(lastReportSummary, lastReportRows);
+        } catch (ex) {
+          alert(ex.message || "Export failed.");
+        }
+      };
+
+      tryRestoreSession()
+        .then((ok) => {
+          if (ok) {
+            navigateTo("dashboard").catch(() => showTab("login"));
+          } else {
+            showTab("login");
+          }
+        })
+        .catch((ex) => {
+          const err = document.getElementById("login-error");
+          err.textContent = ex.message || "An unexpected error occurred.";
+          err.classList.remove("hidden");
+        });
+    </script>
